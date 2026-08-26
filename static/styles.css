@@ -1,0 +1,92 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #dfe3e8;
+  --text: #1c1f24;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --ok: #16a34a;
+  --err: #dc2626;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a; --surface: #1c1f24; --border: #2c313a;
+    --text: #e8eaed; --muted: #9aa3af; --accent: #60a5fa;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0 20px 60px;
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text);
+}
+header { max-width: 900px; margin: 0 auto; padding: 28px 0 12px; }
+h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+.sub { margin: 4px 0 10px; color: var(--muted); }
+main, nav.tabs { max-width: 900px; margin: 0 auto; }
+nav.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.tab {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  padding: 10px 14px; font-size: 15px; color: var(--muted); cursor: pointer;
+}
+.tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input, select, button { font: inherit; }
+input, select {
+  padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); min-width: 0;
+}
+#url { flex: 1 1 320px; }
+button {
+  padding: 9px 15px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #fff; border-color: transparent; }
+button.primary:disabled { opacity: .55; cursor: default; }
+button.ghost { background: none; }
+.card {
+  display: flex; gap: 18px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; margin-top: 18px;
+}
+.card img { width: 260px; max-width: 100%; border-radius: 8px; object-fit: cover; }
+.card .meta { flex: 1 1 300px; }
+.card h2 { font-size: 17px; margin: 0 0 4px; }
+.field { display: block; margin: 14px 0; }
+.field > span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+.field select { min-width: 200px; }
+.field input { flex: 1 1 200px; }
+.muted { color: var(--muted); }
+.error { color: var(--err); }
+.hidden { display: none !important; }
+.section-title { margin: 28px 0 10px; font-size: 15px; color: var(--muted); font-weight: 600; }
+.jobs { display: grid; gap: 10px; }
+.job {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 14px;
+}
+.job-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.job-title { font-weight: 600; overflow-wrap: anywhere; }
+.job-state { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.bar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.job.done .bar > i { background: var(--ok); }
+.job.error .bar > i { background: var(--err); }
+.job-foot { display: flex; gap: 12px; margin-top: 6px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.badge {
+  display: inline-block; font-size: 13px; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--muted);
+}
+.badge.ok { color: var(--ok); border-color: var(--ok); }
+.badge.err { color: var(--err); border-color: var(--err); }
+ul.listing { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; }
+ul.listing li {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 13px;
+}
+ul.listing a { color: var(--accent); text-decoration: none; }
+.name { overflow-wrap: anywhere; }
+table { display: none; }

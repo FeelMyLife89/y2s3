@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yt2s3 — YouTube в S3</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <h1>yt2s3</h1>
+  <p class="sub">Скачать видео с YouTube сразу в S3-бакет</p>
+  <div id="s3-status" class="badge">проверяю S3…</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="download">Скачать</button>
+  <button class="tab" data-tab="library">Библиотека</button>
+</nav>
+
+<main>
+  <section id="tab-download" class="panel">
+    <form id="url-form" class="row">
+      <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=…" required autocomplete="off">
+      <button type="submit" id="analyze-btn">Показать качества</button>
+    </form>
+    <p id="url-error" class="error hidden"></p>
+
+    <div id="video-card" class="card hidden">
+      <img id="thumb" alt="" referrerpolicy="no-referrer">
+      <div class="meta">
+        <h2 id="video-title"></h2>
+        <p id="video-sub" class="muted"></p>
+
+        <label class="field">
+          <span>Качество</span>
+          <select id="quality"></select>
+        </label>
+
+        <label class="field">
+          <span>Папка в бакете</span>
+          <div class="row">
+            <select id="folder"></select>
+            <input id="new-folder" placeholder="или новая: courses/golang" autocomplete="off">
+          </div>
+        </label>
+
+        <button id="download-btn" class="primary">Скачать в S3</button>
+      </div>
+    </div>
+
+    <h3 class="section-title">Задачи</h3>
+    <div id="jobs" class="jobs"><p class="muted">Пока пусто.</p></div>
+  </section>
+
+  <section id="tab-library" class="panel hidden">
+    <div class="row">
+      <button id="lib-root" class="ghost">Корень бакета</button>
+      <span id="lib-path" class="muted"></span>
+      <button id="lib-refresh" class="ghost">Обновить</button>
+    </div>
+    <div id="lib-content"><p class="muted">Загружаю…</p></div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

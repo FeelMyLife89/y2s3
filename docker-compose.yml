@@ -1,0 +1,26 @@
+services:
+  yt2s3:
+    build: .
+    container_name: yt2s3
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Внутри контейнера слушаем все интерфейсы, иначе порт не пробросится
+      HOST: 0.0.0.0
+      PORT: 8000
+      TMP_DIR: /data/tmp
+      # Cookies из браузера хоста в контейнере недоступны
+      COOKIES_FROM_BROWSER: ""
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - yt2s3-tmp:/data/tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  yt2s3-tmp:

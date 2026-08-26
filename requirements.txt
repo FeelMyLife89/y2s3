@@ -1,0 +1,6 @@
+fastapi>=0.118
+uvicorn[standard]>=0.34
+yt-dlp>=2025.1.1
+boto3>=1.35
+python-dotenv>=1.0
+pydantic>=2.12
