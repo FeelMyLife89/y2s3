@@ -9,7 +9,8 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import config, downloader, s3
+from . import config, downloader
+from .storage import backend as s3
 from .jobs import registry
 
 BASE_DIR = Path(__file__).resolve().parent.parent

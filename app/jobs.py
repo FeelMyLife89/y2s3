@@ -6,7 +6,7 @@ import threading
 import uuid
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field, fields
 from typing import Any
 
 from . import config
@@ -40,9 +40,9 @@ class Job:
                 setattr(self, k, v)
 
     def as_dict(self) -> dict:
-        data = asdict(self)
-        data.pop("_lock", None)
-        return data
+        # asdict() делает deepcopy всех полей и спотыкается о threading.Lock,
+        # поэтому собираем словарь сами, пропуская служебное поле.
+        return {f.name: getattr(self, f.name) for f in fields(self) if f.name != "_lock"}
 
 
 class JobRegistry:

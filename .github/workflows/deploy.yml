@@ -1,0 +1,23 @@
+name: Deploy yt2s3
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, yt2s3]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync code to /opt/yt2s3
+        run: |
+          mkdir -p /opt/yt2s3
+          cp -r app static Dockerfile docker-compose.yml requirements.txt /opt/yt2s3/
+
+      - name: Rebuild and restart
+        run: docker compose -f /opt/yt2s3/docker-compose.yml up -d --build
+
+      - name: Cleanup old images
+        run: docker image prune -f

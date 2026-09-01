@@ -20,6 +20,16 @@ S3_ADDRESSING_STYLE = _clean("S3_ADDRESSING_STYLE", "path" if S3_ENDPOINT_URL el
 AWS_ACCESS_KEY_ID = _clean("AWS_ACCESS_KEY_ID") or None
 AWS_SECRET_ACCESS_KEY = _clean("AWS_SECRET_ACCESS_KEY") or None
 
+# --- Хранилище: nextcloud | s3 ---
+STORAGE_BACKEND = _clean("STORAGE_BACKEND", "s3").lower()
+
+# --- Nextcloud (WebDAV) ---
+NC_URL = _clean("NC_URL")
+NC_USER = _clean("NC_USER")
+NC_PASSWORD = _clean("NC_PASSWORD")
+# Папка внутри Nextcloud, куда складывать видео. Пусто — корень.
+NC_ROOT = _clean("NC_ROOT").strip("/")
+
 HOST = _clean("HOST", "127.0.0.1")
 PORT = int(_clean("PORT", "8000"))
 MAX_WORKERS = int(_clean("MAX_WORKERS", "2"))

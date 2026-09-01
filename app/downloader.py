@@ -9,7 +9,8 @@ from pathlib import Path
 
 from yt_dlp import YoutubeDL
 
-from . import config, s3
+from . import config
+from .storage import backend as s3
 from .jobs import Job
 
 
